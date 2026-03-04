@@ -18,6 +18,7 @@ const prescriptionSchema = new mongoose.Schema(
       enum: ["Pending", "Paid", "Dispensed"],
       default: "Pending",
     },
+    totalCost: { type: Number, default: 0 },
   },
   { timestamps: true }
 );

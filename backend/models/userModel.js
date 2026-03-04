@@ -5,11 +5,10 @@ const userSchema = mongoose.Schema(
     username: {
       type: String,
       required: true,
-      unique: true,
     },
     role: {
       type: String,
-      enum: ["Pharmacist", "Cashier", "Patient"],
+      enum: ["Pharmacist", "Cashier"],
       required: true,
     },
     email: {
@@ -24,6 +23,12 @@ const userSchema = mongoose.Schema(
     isVerified: {
       type: Boolean,
       default: false,
+    },
+    resetToken: {
+      type: String,
+    },
+    resetTokenExpiry: {
+      type: Date,
     },
   },
 

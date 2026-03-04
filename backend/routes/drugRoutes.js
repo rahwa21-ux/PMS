@@ -1,18 +1,19 @@
 import express from "express";
+import { verifyToken } from "../authMiddleware.js";
 import {
   getDrugs,
   getDrugById,
-  addDrug,
+  addDrugs,
   updateDrug,
   deleteDrug,
 } from "../controllers/drugController.js";
 
 const router = express.Router();
 
-router.get("/", getDrugs);
-router.get("/:id", getDrugById);
-router.post("/", addDrug);
-router.put("/:id", updateDrug);
-router.delete("/:id", deleteDrug);
+router.get("/", verifyToken, getDrugs);
+router.get("/:id", verifyToken, getDrugById);
+router.post("/", verifyToken, addDrugs);
+router.put("/:id", verifyToken, updateDrug);
+router.delete("/:id", verifyToken, deleteDrug);
 
 export default router;
