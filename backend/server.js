@@ -14,10 +14,7 @@ const app = express();
 
 app.use(cors());
 let corsOptions = {
-  origin: [
-    "https://finalprojectfrontend-hnck.vercel.app",
-    "http://localhost:5173",
-  ],
+  origin: ["https://pms2-pink.vercel.app/", "http://localhost:5173"],
   credentials: true,
 };
 app.use(express.json());
